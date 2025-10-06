@@ -8,6 +8,7 @@ package edu.horb.springHorb.duck;/*
 
 
 import lombok.AllArgsConstructor;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -38,12 +39,39 @@ public class DuckController {
     }
 
     @PostMapping
-    public Duck create(@RequestBody Duck duck){
-        return duckService.createDuck(duck);
+    public ResponseEntity<Duck> create(@RequestBody Duck duck) {
+        Duck saved = duckService.createDuck(duck);
+        return ResponseEntity.ok(saved);
     }
 
     @PutMapping
-    public Duck update(@RequestBody Duck duck){
-        return duckService.updateDuck(duck);
+    public ResponseEntity<Duck> update(@RequestBody Duck duck){
+        Duck existing = duckService.getById(duck.getId());
+        if(existing == null) {
+            return ResponseEntity.notFound().build();
+        }
+
+        // оновлюємо поля
+        existing.setName(duck.getName());
+        existing.setDescription(duck.getDescription());
+
+        Duck updated = duckService.updateDuck(existing);
+        return ResponseEntity.ok(updated);
     }
+
+    @GetMapping("/admin")
+    public String helloAdmin(){
+        return "Hello Admin";
+    }
+
+    @GetMapping("/user")
+    public String helloUser(){
+        return "Hello User";
+    }
+
+    @GetMapping("/guest")
+    public String helloUnknown(){
+        return "Hello no-name";
+    }
+
 }

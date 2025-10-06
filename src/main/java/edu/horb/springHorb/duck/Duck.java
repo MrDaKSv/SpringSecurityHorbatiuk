@@ -1,27 +1,19 @@
-package edu.horb.springHorb.duck;/*
-  @author Bogdan
-  @project springHorb
-  @class duck
-  @version 1.0.0
-  @since 29.09.2025 - 20.55
-*/
-
+package edu.horb.springHorb.duck;
 
 import lombok.*;
 import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.util.Objects;
 
-@Data
-@Getter
-@Setter
-@ToString
+//@Data
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
+@Document(collection = "duck")
 public class Duck {
     @Id
-    private String Id;
+    private String id;
     private String name;
     private String description;
 
@@ -30,16 +22,40 @@ public class Duck {
         this.description = description;
     }
 
+    public String getId() {
+        return id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setId(String id) {
+        this.id = id;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         Duck duck = (Duck) o;
-        return Objects.equals(Id, duck.Id);
+        return Objects.equals(id, duck.id);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hashCode(Id);
+        return Objects.hashCode(id);
     }
 }
