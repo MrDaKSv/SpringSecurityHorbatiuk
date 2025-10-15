@@ -7,7 +7,7 @@ Accept: application/json
 
 
 ### GET Duck by id
-GET http://localhost:8080/api/v1/ducks/6803f04b73939545f2e3e7f7
+GET http://localhost:8080/api/v1/ducks/68e4202d216f78d45047da07
 Authorization: Basic YWRtaW46YWRtaW4xMjM=
 
 ### DELETE ONE DUCK

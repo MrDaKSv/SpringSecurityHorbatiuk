@@ -1,0 +1,43 @@
+
+### GET all ducks
+
+GET http://localhost:8080/api/v1/ducks
+Authorization: Basic YWRtaW46YWRtaW4xMjM=
+Accept: application/json
+
+
+### GET Duck by id
+GET http://localhost:8080/api/v1/ducks/6803f04b73939545f2e3e7f7
+Authorization: Basic YWRtaW46YWRtaW4xMjM=
+
+### DELETE ONE DUCK
+DELETE http://localhost:8080/api/v1/ducks/68e4214f9c94b17d5e1efff9
+Authorization: Basic YWRtaW46YWRtaW4xMjM=
+
+### CREATE ONE (with Basic Auth)
+POST http://localhost:8080/api/v1/ducks
+Content-Type: application/json
+Accept: application/json
+Authorization: Basic YWRtaW46YWRtaW4xMjM=
+
+{
+  "name": "duck1",
+  "description": "d1"
+}
+
+### UPDATE (with Basic Auth)
+PUT http://localhost:8080/api/v1/ducks
+Content-Type: application/json
+Accept: application/json
+Authorization: Basic YWRtaW46YWRtaW4xMjM=
+
+{
+  "id": "68e4202d216f78d45047da07",
+  "name": "duck1",
+  "description": "d12"
+}
+
+
+
+
+
